@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4D5548">
+  <title>Beit Loris Guesthouse, Welcome Guide</title>
+  <style>
+    :root {
+      --bg: #4D5548;
+      --blue: #2B5C73;
+      --cream: #EFE9DD;
+      --stone: #D9C8B0;
+      --text: #1B1D1A;
+      --white: #FFFFFF;
+      --radius: 18px;
+      --shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg) 0%, #3f463d 40%, #2f332c 100%);
+    }
+    a { color: inherit; }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 22px 14px 92px;
+    }
+    .hero {
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      position: relative;
+      padding: 22px 18px 10px;
+      display: grid;
+      gap: 14px;
+      place-items: center;
+      text-align: center;
+      color: var(--white);
+    }
+    .logo {
+      width: min(420px, 78vw);
+      height: auto;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.25));
+    }
+    .tag {
+      margin-top: -4px;
+      font-size: 14px;
+      opacity: .92;
+      letter-spacing: .02em;
+    }
+    .quick {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      margin: 14px 0 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 10px;
+    }
+    .qbtn {
+      background: rgba(239,233,221,.92);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: 11px 12px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0,0,0,.15);
+      backdrop-filter: blur(10px);
+    }
+    .qbtn svg {
+      width: 17px; height: 17px;
+      fill: var(--blue);
+      flex: none;
+    }
+    @media (max-width: 640px) {
+      .quick { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    .section {
+      background: rgba(239,233,221,.96);
+      border-radius: 24px;
+      padding: 22px;
+      margin: 18px 0;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section h2 svg {
+      width: 20px; height: 20px;
+      fill: var(--blue);
+      flex: none;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: .7;
+      margin-bottom: 6px;
+    }
+    .value {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .small {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.45;
+      opacity: .92;
+    }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) {
+      .cta-row { grid-template-columns: 1fr; }
+    }
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .cta.secondary {
+      background: rgba(77,85,72,.9);
+    }
+    .cta svg { width: 17px; height: 17px; fill: var(--white); }
+    .photo {
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 14px;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .list a {
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .list .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .list .item:last-child { border-bottom: 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(43,92,115,.10);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .pill svg { width: 16px; height: 16px; fill: var(--blue); }
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,.8);
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .mini {
+      font-size: 12px;
+      opacity: .85;
+    }
+  
+    .poem{
+      margin-top: 6px;
+      font-size: 14px;
+      opacity: .9;
+      letter-spacing: .02em;
+      max-width: 46ch;
+      line-height: 1.6;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-top">
+        <img class="logo" src="assets/logo.png" alt="Beit Loris Guesthouse">
+        <div class="tag"></div>
+        <div class="poem">A restored stone sanctuary overlooking the quiet hills of Ghazir.</div>
+      </div>
+    </div>
+
+    <div class="quick" aria-label="Quick navigation">
+      <a class="qbtn" href="#wifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5a1.5 1.5 0 0 0-1.06 2.56A1.5 1.5 0 0 0 12 21.5a1.5 1.5 0 0 0 1.06-2.56A1.5 1.5 0 0 0 12 18.5Zm-6.36-3.64a1 1 0 0 0 1.41 1.41A7 7 0 0 1 12 14a7 7 0 0 1 4.95 2.27 1 1 0 1 0 1.41-1.41A9 9 0 0 0 12 12a9 9 0 0 0-6.36 2.86Zm-2.83-2.83a1 1 0 0 0 1.41 1.41A11 11 0 0 1 12 10a11 11 0 0 1 7.78 3.44 1 1 0 1 0 1.41-1.41A13 13 0 0 0 12 8a13 13 0 0 0-9.19 4.03Z"/></svg>Wi‑Fi</a>
+      <a class="qbtn" href="#emergency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V21a1 1 0 0 1-1 1C10.3 22 2 13.7 2 3a1 1 0 0 1 1-1h3.9a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.24 1l-2.2 2.2Z"/></svg>Emergency</a>
+      <a class="qbtn" href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h2v8a3 3 0 0 1-6 0V2h2v6a1 1 0 0 0 2 0V2Zm9 0c2.2 0 4 1.8 4 4v16h-2v-7h-2v7h-2V6c0-2.2 1.8-4 4-4Zm0 2a2 2 0 0 0-2 2v7h4V6a2 2 0 0 0-2-2Z"/></svg>Food</a>
+      <a class="qbtn" href="#hiking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-2 5 2 2 2-1 1 2-2 1 2 8h-2l-1.5-6-2.5 2-1 4H8l1.2-5.1L8 16l-1-4 2-1 1 3 2-1Zm6-5h2v16h-2V6Z"/></svg>Hiking</a>
+    </div>
+
+    <section class="section" id="checkin">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm1-10.41V6h-2v6l5 3 1-1.73-4-2.27Z"/></svg>Check in and check out</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Check in</div>
+          <div class="value">2:00 PM to 3:00 PM</div>
+          <div class="small">If you need a different time, message the host and we will do our best.</div>
+        </div>
+        <div class="card">
+          <div class="label">Check out</div>
+          <div class="value">12:00 PM noon</div>
+          <div class="small">Please leave the key as instructed and make sure the door is properly closed.</div>
+        </div>
+      </div>
+      <div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm14 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6.5 6h11l1.5 6H5L6.5 6Zm-1.8 0L3 12v6h2a4 4 0 0 1 8 0h2a4 4 0 0 1 8 0h1v-6l-1.7-6.8A2 2 0 0 0 19.36 4H6.64A2 2 0 0 0 4.7 6Z"/></svg>Free parking on the premises, extra free parking next to the guesthouse</div>
+      <div class="photo"><img src="assets/exterior.jpg" alt="Beit Loris stone bedroom"></div>
+    </section>
+
+    <section class="section" id="wifi">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5a1.5 1.5 0 0 0-1.06 2.56A1.5 1.5 0 0 0 12 21.5a1.5 1.5 0 0 0 1.06-2.56A1.5 1.5 0 0 0 12 18.5Zm-6.36-3.64a1 1 0 0 0 1.41 1.41A7 7 0 0 1 12 14a7 7 0 0 1 4.95 2.27 1 1 0 1 0 1.41-1.41A9 9 0 0 0 12 12a9 9 0 0 0-6.36 2.86Zm-2.83-2.83a1 1 0 0 0 1.41 1.41A11 11 0 0 1 12 10a11 11 0 0 1 7.78 3.44 1 1 0 1 0 1.41-1.41A13 13 0 0 0 12 8a13 13 0 0 0-9.19 4.03Z"/></svg>Wi‑Fi</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Network</div>
+          <div class="value">Stone House</div>
+        </div>
+        <div class="card">
+          <div class="label">Password</div>
+          <div class="value">stone123</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="essentials">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a5 5 0 1 1 4.58-7H22v4h-3v3h-3v3h-3.42A5 5 0 0 1 7 14Zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>House essentials</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Hot water</div>
+          <div class="small">Hot water is available 24/7 at 50°C. It is always on and ready.</div>
+        </div>
+        <div class="card">
+          <div class="label">Electricity</div>
+          <div class="small">Electricity is available 24/7.</div>
+        </div>
+        <div class="card">
+          <div class="label">Heating and cooling</div>
+          <div class="small">Use the air conditioner as the main heating and cooling source. For heating, select the sun symbol. For cooling, select the snow symbol.</div>
+        </div>
+        <div class="card">
+          <div class="label">Soubia stove</div>
+          <div class="small">A traditional soubia stove is available. Complimentary firewood is provided.</div>
+        </div>
+      </div>
+      
+    </section>
+
+    <section class="section" id="emergency">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V21a1 1 0 0 1-1 1C10.3 22 2 13.7 2 3a1 1 0 0 1 1-1h3.9a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.24 1l-2.2 2.2Z"/></svg>Emergency and contacts</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Emergency number</div>
+          <div class="value">140</div>
+          <div class="small">Lebanon emergency number</div>
+        </div>
+        <div class="card">
+          <div class="label">Host contacts</div>
+          <div class="small"><strong>Primary:</strong> <a href="tel:+971503086657">+971 50 308 6657</a><br>
+          <strong>Backup:</strong> <a href="tel:+96170059695">+961 70 059 695</a></div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="cta" href="https://maps.app.goo.gl/UocfAC2AozcbXiLv8?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Hospital, KMC Ghazir</a>
+        <a class="cta secondary" href="https://maps.app.goo.gl/Ltuu7tEutnufBY38A?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Pharmacy, Kesrouani</a>
+      </div>
+
+      
+    </section>
+
+    <section class="section" id="food">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v7a3 3 0 0 1-6 0V2h2v5a1 1 0 0 0 2 0V2Zm10 0a4 4 0 0 1 4 4v16h-2v-7h-4v7h-2V6a4 4 0 0 1 4-4Zm0 2a2 2 0 0 0-2 2v7h4V6a2 2 0 0 0-2-2Z"/></svg>Nearby food</h2>
+      <div class="list">
+        <div class="item">
+          <div>
+            <div class="value">Salsa Sandwiches and Subs</div>
+            <div class="small">Quick bites and sandwiches</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/ezB1aohu3u77RWYh9?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="value">Montana’s Pizza</div>
+            <div class="small">Known as one of the best pizzas in town</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/BonkDoSaZohHsYBg6?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="value">Manouche, منقوشة على الحطب</div>
+            <div class="small">Traditional wood fire manoushe, baked on real firewood</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/Dcg4LHzZ5hr8CNwJ6?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="value">Kaser Al Sanawbar</div>
+            <div class="small">Authentic Lebanese cuisine in the area</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/LmzAfRuZvAJZdGki9?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="value">Alsa Restaurant</div>
+            <div class="small">15 mins drive, amazing Lebanese food</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/8bVWH1cr9AHMEbo56" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+
+        <div class="item">
+          <div>
+            <div class="value">Crepaway</div>
+            <div class="small">12 mins away, next to the highway</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/xkoDaegq5NvMS2yv9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+
+        <div class="item">
+          <div>
+            <div class="value">Al Saniour Sea View</div>
+            <div class="small">Lebanese food with a sea view</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/iqHuBtJ3PRW1Edrw6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+
+        <div class="item">
+          <div>
+            <div class="value">Al Sultan Brahim</div>
+            <div class="small">Premium Lebanese fish restaurant (more expensive)</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/kLJL1RGLe1wJKhQt8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+
+        <div class="item">
+          <div>
+            <div class="value">Paul</div>
+            <div class="small">French bakery and café</div>
+          </div>
+          <a class="cta" style="padding:10px 12px; font-size:14px" href="https://maps.app.goo.gl/D44Ho87GGMaRz57W7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Map</a>
+        </div>
+
+      </div>
+      
+    </section>
+
+    <section class="section" id="hiking">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-2 5 2 2 2-1 1 2-2 1 2 8h-2l-1.5-6-2.5 2-1 4H8l1.2-5.1L8 16l-1-4 2-1 1 3 2-1Zm6-5h2v16h-2V6Z"/></svg>Hiking and nature</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Trail</div>
+          <div class="value">Ghazir Valley Trail</div>
+          <div class="small">Difficulty: Easy to moderate<br>Distance: 5 minutes walk from the house</div>
+        </div>
+        <div class="card">
+          <div class="label">Tip</div>
+          <div class="small">A beautiful valley walk with authentic old stone houses and a flowing river. Peaceful and majestic nature.</div>
+          <a class="cta" style="margin-top:10px" href="https://maps.app.goo.gl/vkmpmoorjxW8EV9n9?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 15 5.7 9 3.5 3.5 5.7v14.8L9 18.3l6 2.2 5.5-2.2V3.5ZM10 5.3l4 1.5v12.9l-4-1.5V5.3Zm-2 .1v12.8l-3 1.2V6.6l3-1.2Zm12 0v12.8l-3 1.2V6.6l3-1.2Z"/></svg>Open trail map</a>
+        </div>
+      </div>
+      
+    </section>
+
+    <section class="section" id="rules">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.8 9.7 8 11 4.2-1.3 8-6 8-11V5l-8-3Zm0 2.2L18 6v5c0 4.2-3 8-6 9-3-1-6-4.8-6-9V6l6-1.8Z"/></svg>House rules</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Smoking</div>
+          <div class="small">Smoking is allowed</div>
+        </div>
+        <div class="card">
+          <div class="label">Pets</div>
+          <div class="small">Pets are allowed</div>
+        </div>
+        <div class="card">
+          <div class="label">Gatherings</div>
+          <div class="small">Gatherings are allowed, please respect the neighborhood peace and keep noise to a reasonable level.</div>
+        </div>
+        <div class="card">
+          <div class="label">Stove safety</div>
+          <div class="small">Please be mindful when using the stove. Never leave the fire unattended, especially when leaving the house.</div>
+        </div>
+      </div>
+      
+    </section>
+
+    <section class="section" id="experiences">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.9 8.6 22 9.3l-5 4.5 1.4 7-6.4-3.8-6.4 3.8 1.4-7-5-4.5 7.1-.7L12 2Z"/></svg>Experiences</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Included</div>
+          <div class="small">Board games available, complimentary firewood included</div>
+        </div>
+        <div class="card">
+          <div class="label">On request</div>
+          <div class="small">Romantic setup available on demand, local guide available on demand</div>
+        </div>
+        <div class="card">
+          <div class="label">Breakfast</div>
+          <div class="small">Breakfast is not yet available</div>
+        </div>
+        <div class="card">
+          <div class="label">Photos</div>
+          <div class="small">Tag us in your memories and share the magic of the stone house</div>
+        </div>
+      </div>
+      
+    </section>
+
+    <div class="footer">
+      <div class="mini">Beit Loris Guesthouse, Ghazir, Lebanon</div>
+      <div class="mini">For any further information, please do not hesitate to contact the host.</div>
+    </div>
+  </div>
+</body>
+</html>
